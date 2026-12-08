@@ -1,0 +1,750 @@
+<!DOCTYPE html>
+<html lang="uz" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="TravelGo — Dunyo bo'ylab 55+ davlat, 180+ sayohat yo'nalishi, mehmonxonalar, aviachiplettar va eksklyuziv tur paketlar." />
+  <title>TravelGo — Explore The World With TravelGo</title>
+
+  <!-- Google Fonts: Plus Jakarta Sans & Playfair Display -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+
+  <!-- Leaflet Interactive Map CSS -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+
+  <!-- Custom Stylesheet -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Loading Preloader -->
+  <div id="preloader" class="preloader" aria-hidden="true">
+    <div class="loader-content">
+      <div class="loader-orbit">
+        <i class="fa-solid fa-plane-departure"></i>
+      </div>
+      <div class="loader-brand">Travel<span>Go</span></div>
+      <p class="loader-sub">Preparing your global journey...</p>
+    </div>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+
+  <!-- 1. STICKY NAVBAR -->
+  <header id="navbar" class="navbar">
+    <div class="container nav-container">
+      <a href="#home" class="brand-logo" aria-label="TravelGo Home">
+        <span class="logo-badge"><i class="fa-solid fa-compass"></i></span>
+        <span class="logo-text">Travel<span>Go</span></span>
+      </a>
+
+      <nav id="navMenu" class="nav-menu" aria-label="Main Navigation">
+        <ul class="nav-list">
+          <li><a href="#home" class="nav-link active" data-i18n="nav.home">Home</a></li>
+          <li><a href="#destinations" class="nav-link" data-i18n="nav.destinations">Destinations</a></li>
+          <li><a href="#hotels" class="nav-link" data-i18n="nav.hotels">Hotels</a></li>
+          <li><a href="#flights" class="nav-link" data-i18n="nav.flights">Flights</a></li>
+          <li><a href="#tours" class="nav-link" data-i18n="nav.tours">Tours</a></li>
+          <li><a href="#about" class="nav-link" data-i18n="nav.about">About Us</a></li>
+          <li><a href="#contact" class="nav-link" data-i18n="nav.contact">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <!-- Language Switcher -->
+        <div class="lang-switcher" title="Select Language">
+          <i class="fa-solid fa-globe"></i>
+          <select id="langSelect" aria-label="Language Selector">
+            <option value="uz">UZ</option>
+            <option value="en">EN</option>
+            <option value="ru">RU</option>
+          </select>
+        </div>
+
+        <!-- Theme Toggle -->
+        <button id="themeToggle" class="icon-btn" type="button" aria-label="Toggle Dark or Light Mode" title="Dark / Light Mode">
+          <i class="fa-solid fa-moon"></i>
+        </button>
+
+        <!-- Cart Button -->
+        <button id="openCartBtn" class="icon-btn cart-trigger" type="button" aria-label="Open Cart" title="Cart">
+          <i class="fa-solid fa-bag-shopping"></i>
+          <span id="cartCount" class="cart-badge">0</span>
+        </button>
+
+        <!-- Auth Buttons / User Profile -->
+        <div id="authGuestButtons" class="auth-buttons">
+          <button id="openLoginBtn" class="btn btn-ghost btn-sm" type="button" data-i18n="auth.login">Login</button>
+          <button id="openRegisterBtn" class="btn btn-primary btn-sm" type="button" data-i18n="auth.register">Register</button>
+        </div>
+
+        <div id="authUserBox" class="auth-user-box hidden">
+          <span class="user-pill" id="currentUserName"><i class="fa-solid fa-user-check"></i> User</span>
+          <button id="logoutBtn" class="btn btn-outline btn-sm" type="button" data-i18n="auth.logout">Logout</button>
+        </div>
+
+        <!-- Hamburger Menu Button -->
+        <button id="hamburgerBtn" class="hamburger-btn" type="button" aria-label="Toggle Mobile Menu" aria-expanded="false">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- 2. HERO SECTION -->
+    <section id="home" class="hero-section">
+      <div id="heroParallaxBg" class="hero-bg" style="background-image: url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1920&q=85');"></div>
+      <div class="hero-gradient-overlay"></div>
+
+      <div class="container hero-content">
+        <div class="hero-badge reveal-up">
+          <i class="fa-solid fa-sparkles"></i>
+          <span data-i18n="hero.badge">55+ Countries • 180+ Curated Journeys</span>
+        </div>
+
+        <h1 class="hero-title reveal-up" data-i18n="hero.title">Explore The World With TravelGo</h1>
+        <p class="hero-subtitle reveal-up" data-i18n="hero.subtitle">Your Journey Begins Here</p>
+
+        <div class="hero-cta-group reveal-up">
+          <a href="#destinations" class="btn btn-primary btn-lg" id="exploreNowBtn">
+            <i class="fa-solid fa-compass"></i>
+            <span data-i18n="hero.exploreBtn">Explore Now</span>
+          </a>
+          <a href="#tours" class="btn btn-glass btn-lg" id="bookTripBtn">
+            <i class="fa-solid fa-calendar-check"></i>
+            <span data-i18n="hero.bookBtn">Book Your Trip</span>
+          </a>
+        </div>
+
+        <!-- Hero Quick Search Bar -->
+        <form id="heroSearchForm" class="hero-search-card reveal-up">
+          <div class="search-field">
+            <label for="heroCountrySelect"><i class="fa-solid fa-earth-americas"></i> <span data-i18n="search.country">Country</span></label>
+            <select id="heroCountrySelect">
+              <option value="all" data-i18n="search.allCountries">All Countries (55+)</option>
+            </select>
+          </div>
+
+          <div class="search-divider"></div>
+
+          <div class="search-field">
+            <label for="heroDateInput"><i class="fa-solid fa-calendar-days"></i> <span data-i18n="search.date">Travel Date</span></label>
+            <input type="date" id="heroDateInput" />
+          </div>
+
+          <div class="search-divider"></div>
+
+          <div class="search-field">
+            <label for="heroTravelersSelect"><i class="fa-solid fa-users"></i> <span data-i18n="search.travelers">Travelers</span></label>
+            <select id="heroTravelersSelect">
+              <option value="1">1 Traveler</option>
+              <option value="2" selected>2 Travelers</option>
+              <option value="3">3 Travelers</option>
+              <option value="4">4 Travelers</option>
+              <option value="6">6+ Group</option>
+            </select>
+          </div>
+
+          <button type="submit" class="btn btn-primary search-submit-btn">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <span data-i18n="search.findBtn">Search</span>
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <!-- 4. FEATURED CAROUSEL -->
+    <section class="carousel-section section-padding" aria-label="Featured Destinations Carousel">
+      <div class="container">
+        <div class="section-header center reveal-up">
+          <span class="section-tag" data-i18n="carousel.tag">Signature Highlights</span>
+          <h2 class="section-title" data-i18n="carousel.title">Iconic Places Around The Globe</h2>
+          <p class="section-desc" data-i18n="carousel.desc">Hover over any slide to pause auto-play, swipe on touchscreens, or click arrows and dots to navigate.</p>
+        </div>
+
+        <div id="mainCarousel" class="carousel-wrapper reveal-up">
+          <div id="carouselTrack" class="carousel-track"></div>
+
+          <button id="carouselPrev" class="carousel-btn prev" type="button" aria-label="Previous Slide">
+            <i class="fa-solid fa-chevron-left"></i>
+          </button>
+          <button id="carouselNext" class="carousel-btn next" type="button" aria-label="Next Slide">
+            <i class="fa-solid fa-chevron-right"></i>
+          </button>
+
+          <div id="carouselDots" class="carousel-dots" role="tablist" aria-label="Slide Indicators"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3 & 13. DESTINATIONS (55+ COUNTRIES, 180 ROUTES) + SEARCH & FILTERS -->
+    <section id="destinations" class="destinations-section section-padding alt-bg">
+      <div class="container">
+        <div class="section-header reveal-up">
+          <div>
+            <span class="section-tag" data-i18n="dest.tag">180 Curated Routes • 55+ Countries</span>
+            <h2 class="section-title" data-i18n="dest.title">Countries & Travel Destinations</h2>
+            <p class="section-desc" data-i18n="dest.desc">Filter instant results by country name, category, duration, price, or rating.</p>
+          </div>
+          <div class="results-counter-pill" id="destResultsCount">Showing 0 of 180 destinations</div>
+        </div>
+
+        <!-- Filter & Sort Toolbar -->
+        <div class="filter-toolbar reveal-up">
+          <div class="filter-input-group">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input type="text" id="destSearchInput" placeholder="Search by country or city (e.g., Japan, Turkey, Paris)..." />
+            <button type="button" id="clearFiltersBtn" class="clear-btn" title="Reset Filters"><i class="fa-solid fa-rotate-left"></i></button>
+          </div>
+
+          <div class="filter-controls">
+            <select id="destCategoryFilter" aria-label="Filter by Category">
+              <option value="all">All Categories</option>
+              <option value="Beach & Islands">Beach & Islands</option>
+              <option value="Culture & History">Culture & History</option>
+              <option value="Mountains & Nature">Mountains & Nature</option>
+              <option value="City & Luxury">City & Luxury</option>
+              <option value="Adventure">Adventure</option>
+            </select>
+
+            <select id="destDurationFilter" aria-label="Filter by Duration">
+              <option value="all">Any Duration</option>
+              <option value="short">3 – 5 Days</option>
+              <option value="medium">6 – 8 Days</option>
+              <option value="long">9+ Days</option>
+            </select>
+
+            <select id="destSortSelect" aria-label="Sort Destinations">
+              <option value="featured">Sort: Featured</option>
+              <option value="price-asc">Price: Low to High</option>
+              <option value="price-desc">Price: High to Low</option>
+              <option value="rating-desc">Rating: Highest First</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Quick Country Chips (Popular + All selector) -->
+        <div id="countryChipsBar" class="country-chips-bar reveal-up"></div>
+
+        <!-- Destinations Grid -->
+        <div id="destinationsGrid" class="cards-grid destinations-grid"></div>
+
+        <!-- Pagination / Load More Controls -->
+        <div id="destPagination" class="pagination-bar"></div>
+      </div>
+    </section>
+
+    <!-- 12. INTERACTIVE WORLD MAP (LEAFLET.JS) -->
+    <section id="world-map-section" class="map-section section-padding">
+      <div class="container">
+        <div class="section-header center reveal-up">
+          <span class="section-tag" data-i18n="map.tag">Interactive Globe</span>
+          <h2 class="section-title" data-i18n="map.title">Explore Destinations On The Map</h2>
+          <p class="section-desc" data-i18n="map.desc">Click any country marker on the interactive map to view travel highlights, climate, starting prices, and jump to routes.</p>
+        </div>
+
+        <div class="map-layout reveal-up">
+          <div id="worldMap" class="leaflet-map-box" aria-label="Interactive World Map"></div>
+
+          <aside id="mapInfoPanel" class="map-info-panel">
+            <div class="map-panel-header">
+              <span class="map-badge"><i class="fa-solid fa-location-dot"></i> Selected Country</span>
+              <h3 id="mapCountryTitle">Turkey (Turkiya)</h3>
+              <p id="mapCountryRegion">Europe & Asia • Capital: Ankara</p>
+            </div>
+            <img id="mapCountryImg" src="https://images.unsplash.com/photo-1524231757912-21f4fe3a7200?auto=format&fit=crop&w=900&q=80" alt="Turkey" class="map-country-img" />
+            <div class="map-stats-grid">
+              <div class="map-stat">
+                <span>Routes Available</span>
+                <strong id="mapCountryRoutes">4</strong>
+              </div>
+              <div class="map-stat">
+                <span>Starting From</span>
+                <strong id="mapCountryPrice">$790</strong>
+              </div>
+              <div class="map-stat">
+                <span>Best Season</span>
+                <strong id="mapCountrySeason">Apr – Oct</strong>
+              </div>
+            </div>
+            <p id="mapCountryDesc" class="map-country-desc">
+              Bridge between Europe and Asia famous for Istanbul's Bosphorus, Cappadocia hot-air balloons, Pamukkale terraces, and Mediterranean resorts.
+            </p>
+            <button id="mapFilterCountryBtn" type="button" class="btn btn-primary btn-block">
+              <i class="fa-solid fa-plane"></i> View Routes in Country
+            </button>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. HOTELS SECTION (55+ HOTELS) -->
+    <section id="hotels" class="hotels-section section-padding alt-bg">
+      <div class="container">
+        <div class="section-header reveal-up">
+          <div>
+            <span class="section-tag" data-i18n="hotels.tag">55+ Handpicked Properties</span>
+            <h2 class="section-title" data-i18n="hotels.title">Luxury & Boutique Hotels</h2>
+            <p class="section-desc" data-i18n="hotels.desc">Verified star ratings, room details, and instant booking into your travel cart.</p>
+          </div>
+          <div class="hotel-filter-group">
+            <input type="text" id="hotelSearchInput" class="mini-search-input" placeholder="Search hotel or city..." />
+            <select id="hotelStarsFilter" class="mini-select" aria-label="Filter Hotels by Stars">
+              <option value="all">All Stars</option>
+              <option value="5">5 Stars</option>
+              <option value="4">4 Stars</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="hotelsGrid" class="cards-grid hotels-grid"></div>
+        <div id="hotelsPagination" class="pagination-bar"></div>
+      </div>
+    </section>
+
+    <!-- 6. FLIGHTS SECTION (DEMO AIRLINE DATA) -->
+    <section id="flights" class="flights-section section-padding">
+      <div class="container">
+        <div class="section-header center reveal-up">
+          <span class="section-tag" data-i18n="flights.tag">Flight Booking</span>
+          <h2 class="section-title" data-i18n="flights.title">Search International Flights</h2>
+          <p class="section-desc" data-i18n="flights.desc">Find routes, compare schedules, and add flight tickets directly to your booking bag.</p>
+        </div>
+
+        <div class="demo-notice-banner reveal-up">
+          <i class="fa-solid fa-circle-info"></i>
+          <span><strong>DEMO DATA NOTICE:</strong> No live airline GDS API is connected. Flight schedules, airline names, and ticket prices shown below are simulated demo data for demonstration purposes.</span>
+        </div>
+
+        <form id="flightSearchForm" class="flight-search-box reveal-up">
+          <div class="form-group">
+            <label for="flightFrom"><i class="fa-solid fa-plane-departure"></i> Departure City</label>
+            <input type="text" id="flightFrom" list="citySuggestions" value="Tashkent (TAS)" required />
+          </div>
+
+          <div class="form-group">
+            <label for="flightTo"><i class="fa-solid fa-plane-arrival"></i> Arrival City</label>
+            <input type="text" id="flightTo" list="citySuggestions" value="Istanbul (IST)" required />
+          </div>
+
+          <div class="form-group">
+            <label for="flightDepartDate"><i class="fa-regular fa-calendar"></i> Departure Date</label>
+            <input type="date" id="flightDepartDate" required />
+          </div>
+
+          <div class="form-group">
+            <label for="flightReturnDate"><i class="fa-regular fa-calendar-check"></i> Return Date</label>
+            <input type="date" id="flightReturnDate" />
+          </div>
+
+          <div class="form-group">
+            <label for="flightPassengers"><i class="fa-solid fa-user-group"></i> Passengers</label>
+            <select id="flightPassengers">
+              <option value="1" selected>1 Passenger</option>
+              <option value="2">2 Passengers</option>
+              <option value="3">3 Passengers</option>
+              <option value="4">4 Passengers</option>
+            </select>
+          </div>
+
+          <div class="form-group flight-btn-wrap">
+            <button type="submit" class="btn btn-primary btn-block">
+              <i class="fa-solid fa-magnifying-glass"></i> Search Flights
+            </button>
+          </div>
+        </form>
+
+        <datalist id="citySuggestions">
+          <option value="Tashkent (TAS)"></option>
+          <option value="Istanbul (IST)"></option>
+          <option value="Paris (CDG)"></option>
+          <option value="Rome (FCO)"></option>
+          <option value="Tokyo (HND)"></option>
+          <option value="Seoul (ICN)"></option>
+          <option value="New York (JFK)"></option>
+          <option value="Dubai (DXB)"></option>
+          <option value="London (LHR)"></option>
+          <option value="Singapore (SIN)"></option>
+        </datalist>
+
+        <div id="flightResultsList" class="flights-results-list"></div>
+      </div>
+    </section>
+
+    <!-- 7. TOUR PACKAGES SECTION -->
+    <section id="tours" class="tours-section section-padding alt-bg">
+      <div class="container">
+        <div class="section-header center reveal-up">
+          <span class="section-tag" data-i18n="tours.tag">Tailored Experiences</span>
+          <h2 class="section-title" data-i18n="tours.title">Exclusive Tour Packages</h2>
+          <p class="section-desc" data-i18n="tours.desc">Choose from Standard, Premium, Luxury, Family, Adventure, and Honeymoon packages.</p>
+        </div>
+
+        <div id="tourPackagesGrid" class="tours-grid"></div>
+      </div>
+    </section>
+
+    <!-- 16. ABOUT US & CONTACT SECTION -->
+    <section id="about" class="about-section section-padding">
+      <div class="container">
+        <div class="about-top-grid">
+          <div class="about-story reveal-up">
+            <span class="section-tag" data-i18n="about.tag">About TravelGo</span>
+            <h2 class="section-title" data-i18n="about.title">Crafting Unforgettable Journeys Since 2016</h2>
+            <p class="about-text" data-i18n="about.p1">
+              TravelGo connects curious explorers with over 55 countries, 180 curated itineraries, and trusted hospitality partners worldwide. From seamless logistics to 24/7 concierge care, we make global travel effortless and inspiring.
+            </p>
+            <p class="about-text" data-i18n="about.p2">
+              Whether you seek tranquil tropical islands, alpine trails, historic capitals, or romantic escapes, our team designs every detail with precision.
+            </p>
+
+            <div class="about-metrics">
+              <div class="metric-card">
+                <strong>55+</strong>
+                <span>Countries</span>
+              </div>
+              <div class="metric-card">
+                <strong>180+</strong>
+                <span>Travel Routes</span>
+              </div>
+              <div class="metric-card">
+                <strong>120K+</strong>
+                <span>Happy Travelers</span>
+              </div>
+              <div class="metric-card">
+                <strong>4.9★</strong>
+                <span>Average Rating</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="advantages-box reveal-up">
+            <h3 class="sub-heading"><i class="fa-solid fa-award"></i> Why Choose TravelGo?</h3>
+            <ul class="advantages-list">
+              <li>
+                <i class="fa-solid fa-shield-halved"></i>
+                <div>
+                  <strong>Verified Local Partners & Transparent Pricing</strong>
+                  <p>No hidden surcharges, vetted hotels, and flexible itinerary support.</p>
+                </div>
+              </li>
+              <li>
+                <i class="fa-solid fa-headset"></i>
+                <div>
+                  <strong>24/7 Global Traveler Assistance</strong>
+                  <p>Dedicated support across time zones before, during, and after your trip.</p>
+                </div>
+              </li>
+              <li>
+                <i class="fa-solid fa-route"></i>
+                <div>
+                  <strong>Custom & Group Tour Flexibility</strong>
+                  <p>Solo explorers, couples, families, and adventure groups all catered to.</p>
+                </div>
+              </li>
+              <li>
+                <i class="fa-solid fa-leaf"></i>
+                <div>
+                  <strong>Responsible & Sustainable Tourism</strong>
+                  <p>Supporting local communities and eco-conscious travel practices.</p>
+                </div>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Testimonials -->
+        <div class="testimonials-block reveal-up">
+          <h3 class="sub-heading center"><i class="fa-solid fa-quote-left"></i> What Our Travelers Say</h3>
+          <div class="testimonials-grid">
+            <article class="testimonial-card">
+              <div class="stars">★★★★★</div>
+              <p>"Our 9-day Japan & South Korea itinerary ran like clockwork. Every hotel transfer, bullet train tip, and excursion was spot-on."</p>
+              <div class="author">
+                <strong>Aziza Karimova</strong>
+                <span>Tokyo & Seoul Tour</span>
+              </div>
+            </article>
+
+            <article class="testimonial-card">
+              <div class="stars">★★★★★</div>
+              <p>"The Honeymoon Tour in the Maldives and Switzerland exceeded every expectation. Sunrise over the resort lagoon is a memory for life."</p>
+              <div class="author">
+                <strong>David & Hannah Brooks</strong>
+                <span>Honeymoon Package</span>
+              </div>
+            </article>
+
+            <article class="testimonial-card">
+              <div class="stars">★★★★★</div>
+              <p>"Great pricing, super easy cart booking, and responsive support when we adjusted our dates in Italy and Turkey."</p>
+              <div class="author">
+                <strong>Rustam Alimov</strong>
+                <span>Family Tour</span>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <!-- Contact Block -->
+        <div id="contact" class="contact-block reveal-up">
+          <div class="contact-info-card">
+            <span class="section-tag">Get In Touch</span>
+            <h3>Contact TravelGo</h3>
+            <p>Have a question about visas, custom itineraries, or group bookings? Send us a message or reach us directly.</p>
+
+            <div class="contact-details">
+              <div class="contact-item">
+                <i class="fa-solid fa-location-dot"></i>
+                <div>
+                  <strong>Headquarters</strong>
+                  <span>14 Amir Temur Avenue, Tashkent & Global Desk</span>
+                </div>
+              </div>
+              <div class="contact-item">
+                <i class="fa-solid fa-phone"></i>
+                <div>
+                  <strong>Phone</strong>
+                  <a href="tel:+998712004590">+998 (71) 200-45-90</a>
+                </div>
+              </div>
+              <div class="contact-item">
+                <i class="fa-solid fa-envelope"></i>
+                <div>
+                  <strong>Email</strong>
+                  <a href="mailto:hello@travelgo.world">hello@travelgo.world</a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <form id="contactForm" class="contact-form-card" novalidate>
+            <div class="form-row-2">
+              <div class="form-group">
+                <label for="contactName">Full Name *</label>
+                <input type="text" id="contactName" placeholder="Your name" required />
+                <small class="error-msg"></small>
+              </div>
+              <div class="form-group">
+                <label for="contactEmail">Email Address *</label>
+                <input type="email" id="contactEmail" placeholder="you@example.com" required />
+                <small class="error-msg"></small>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="contactSubject">Subject *</label>
+              <input type="text" id="contactSubject" placeholder="Custom trip, flight help, or partnership" required />
+              <small class="error-msg"></small>
+            </div>
+
+            <div class="form-group">
+              <label for="contactMessage">Message *</label>
+              <textarea id="contactMessage" rows="4" placeholder="Tell us about your dream destination or question..." required></textarea>
+              <small class="error-msg"></small>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-block">
+              <i class="fa-solid fa-paper-plane"></i> Send Message
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="#home" class="brand-logo footer-logo">
+            <span class="logo-badge"><i class="fa-solid fa-compass"></i></span>
+            <span class="logo-text">Travel<span>Go</span></span>
+          </a>
+          <p>Premium global travel platform offering 180+ curated routes across 55+ countries, luxury & boutique stays, and tailored tour packages.</p>
+          <div class="social-links">
+            <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+            <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="https://youtube.com" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+            <a href="https://t.me" target="_blank" rel="noopener noreferrer" aria-label="Telegram"><i class="fa-brands fa-telegram"></i></a>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h4>Explore</h4>
+          <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#destinations">Destinations (180)</a></li>
+            <li><a href="#world-map-section">Interactive Map</a></li>
+            <li><a href="#hotels">Hotels (55+)</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Services</h4>
+          <ul>
+            <li><a href="#flights">Flights (Demo)</a></li>
+            <li><a href="#tours">Tour Packages</a></li>
+            <li><a href="#about">About Us</a></li>
+            <li><a href="#contact">Contact Support</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Direct Contact</h4>
+          <ul class="footer-contact-list">
+            <li><i class="fa-solid fa-phone"></i> <a href="tel:+998712004590">+998 (71) 200-45-90</a></li>
+            <li><i class="fa-solid fa-envelope"></i> <a href="mailto:hello@travelgo.world">hello@travelgo.world</a></li>
+            <li><i class="fa-solid fa-clock"></i> Mon–Sun: 24/7 Online</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>© <span id="currentYear">2026</span> TravelGo. All rights reserved.</p>
+        <p class="footer-note">Built with HTML5, CSS3 & Vanilla JavaScript.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- 8. CART DRAWER MODAL -->
+  <div id="cartModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="cartModalTitle">
+    <div class="modal-drawer">
+      <div class="modal-header">
+        <h3 id="cartModalTitle"><i class="fa-solid fa-bag-shopping"></i> Your Travel Cart</h3>
+        <button type="button" class="close-modal-btn" data-close-modal="cartModal" aria-label="Close Cart">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <div id="cartItemsContainer" class="modal-body cart-body"></div>
+
+      <div class="modal-footer cart-footer">
+        <div class="cart-total-row">
+          <span>Total Amount</span>
+          <strong id="cartTotalPrice">$0</strong>
+        </div>
+        <div class="cart-actions-row">
+          <button id="clearCartBtn" type="button" class="btn btn-outline">Clear</button>
+          <button id="checkoutBtn" type="button" class="btn btn-primary btn-grow">Place Order</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DESTINATION DETAIL MODAL -->
+  <div id="detailModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="detailModalTitle">
+    <div class="modal-card modal-lg">
+      <div class="modal-header">
+        <h3 id="detailModalTitle">Destination Details</h3>
+        <button type="button" class="close-modal-btn" data-close-modal="detailModal" aria-label="Close Details">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <div id="detailModalBody" class="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- 9. LOGIN MODAL -->
+  <div id="loginModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="loginModalTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="loginModalTitle"><i class="fa-solid fa-right-to-bracket"></i> Login to TravelGo</h3>
+        <button type="button" class="close-modal-btn" data-close-modal="loginModal" aria-label="Close Login">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <form id="loginForm" class="modal-body auth-form" novalidate>
+        <div class="form-group">
+          <label for="loginEmail">Email *</label>
+          <input type="email" id="loginEmail" placeholder="name@example.com" required />
+          <small class="error-msg"></small>
+        </div>
+        <div class="form-group">
+          <label for="loginPassword">Password *</label>
+          <input type="password" id="loginPassword" placeholder="Enter your password" required />
+          <small class="error-msg"></small>
+        </div>
+        <div id="loginFeedback" class="form-alert hidden"></div>
+        <button type="submit" class="btn btn-primary btn-block">Login</button>
+        <p class="auth-switch-text">
+          Don't have an account? <button type="button" id="switchToRegisterBtn" class="link-btn">Register here</button>
+        </p>
+      </form>
+    </div>
+  </div>
+
+  <!-- 9. REGISTER MODAL -->
+  <div id="registerModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="registerModalTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="registerModalTitle"><i class="fa-solid fa-user-plus"></i> Create TravelGo Account</h3>
+        <button type="button" class="close-modal-btn" data-close-modal="registerModal" aria-label="Close Register">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <form id="registerForm" class="modal-body auth-form" novalidate>
+        <div class="form-row-2">
+          <div class="form-group">
+            <label for="regFirstName">First Name (Ism) *</label>
+            <input type="text" id="regFirstName" placeholder="First name" required />
+            <small class="error-msg"></small>
+          </div>
+          <div class="form-group">
+            <label for="regLastName">Last Name (Familiya) *</label>
+            <input type="text" id="regLastName" placeholder="Last name" required />
+            <small class="error-msg"></small>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="regEmail">Email *</label>
+          <input type="email" id="regEmail" placeholder="name@example.com" required />
+          <small class="error-msg"></small>
+        </div>
+
+        <div class="form-group">
+          <label for="regPhone">Phone Number (Telefon raqam) *</label>
+          <input type="tel" id="regPhone" placeholder="+998 90 123 45 67" required />
+          <small class="error-msg"></small>
+        </div>
+
+        <div class="form-row-2">
+          <div class="form-group">
+            <label for="regPassword">Password (Parol) *</label>
+            <input type="password" id="regPassword" placeholder="Min 6 characters" required />
+            <small class="error-msg"></small>
+          </div>
+          <div class="form-group">
+            <label for="regConfirmPassword">Confirm Password *</label>
+            <input type="password" id="regConfirmPassword" placeholder="Repeat password" required />
+            <small class="error-msg"></small>
+          </div>
+        </div>
+
+        <div id="registerFeedback" class="form-alert hidden"></div>
+        <button type="submit" class="btn btn-primary btn-block">Create Account</button>
+        <p class="auth-switch-text">
+          Already registered? <button type="button" id="switchToLoginBtn" class="link-btn">Login here</button>
+        </p>
+      </form>
+    </div>
+  </div>
+
+  <!-- Leaflet JS -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+  <!-- Main Application Script -->
+  <script src="script.js"></script>
+</body>
+</html>
